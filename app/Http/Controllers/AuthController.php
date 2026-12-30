@@ -4,8 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
-use App\Models\Admin;
-use App\Models\Blogueur;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -17,21 +15,7 @@ class AuthController extends Controller
     {
         $credentials = $request->validated();
         if (Auth::attempt($credentials)) {
-            $user = Auth::user();
-
-            if ($user->isBlogueur()) {
-                $blogueur = new Blogueur($user->getAttributes());
-
-                return view('dashboard', compact('blogueur'));
-            } else {
-                $admin = new Admin($user->getAttributes());
-
-                return response()->json([
-                    'role' => 'admin',
-                    'user' => $admin,
-                ]);
-            }
-
+          return redirect()->route('home');
         }
 
         return response()->json('eurreur');

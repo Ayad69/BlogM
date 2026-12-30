@@ -3,6 +3,8 @@
 namespace App\DAO;
 
 
+ use Illuminate\Database\Eloquent\Collection;
+
  interface DAO
 {
 
@@ -20,7 +22,7 @@ namespace App\DAO;
     /**
      * @return array<T>
      */
-    public  function findAll(): array;
+    public  function findAll(): Collection;
 
     /**
      * @return bool

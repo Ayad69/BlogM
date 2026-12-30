@@ -5,8 +5,12 @@ namespace App\Http\Requests;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class BlogRequest extends FormRequest
+class ClasseRequest extends FormRequest
 {
+    protected $redirectRoute = 'home';
+
+    protected $errorBag = 'classe';
+
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -23,11 +27,18 @@ class BlogRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'titre' => 'required|string|min:3|max:255',
-            'texte' => 'required|string|min:3',
-            'theme_id' => 'required|integer|exists:themes,id',
-            'blogueur_id' => 'required|integer|exists:users,id',
+            'nameClasse' => 'required|string|max:255',
         ];
+    }
 
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'nameClasse.required' => 'Le nom de la classe est obligatoire.',
+            'nameClasse.max' => 'Le nom de la classe ne peut pas dépasser :max caractères.',
+        ];
     }
 }

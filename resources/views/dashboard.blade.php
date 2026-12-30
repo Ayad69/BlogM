@@ -8,6 +8,6 @@
     <title>Document</title>
 </head>
 <body>
-<p>{{$blogueur->name}}</p> <p>{{$blogueur->sonAge()}}</p>
+<p>{{$blogueur->fullName()}}</p> <p>{{$blogueur->sonAge()}}</p>
 </body>
 </html>

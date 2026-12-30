@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Observations of the {{ $bulletin->trimestre->libTrimestre }}</title>
+    <style>
+        @page { margin: 12mm 10mm; }
+        body { margin: 0; font-family: Helvetica, "DejaVu Sans", sans-serif; font-size: 10pt; color: #000; }
+        table { width: 100%; border-collapse: collapse; }
+        .entete { margin-bottom: 4mm; }
+        .entete td { vertical-align: middle; }
+        .logo { width: 55mm; }
+        .titre { text-align: center; font-size: 17pt; font-weight: bold; color: #666; }
+        .grille { border: 1.5px solid #000; }
+        .grille th, .grille td { border: 1.5px solid #000; padding: 2mm; }
+        .grille .infos { padding: 1.5mm 2mm; font-size: 13pt; line-height: 1.35; }
+        .infos strong { color: #444; }
+        .grille th { text-align: left; vertical-align: top; font-size: 13pt; }
+        .grille th.niveau { width: 11%; padding: 2mm 0.5mm; text-align: center; font-size: 10.5pt; }
+        .grille .competence { height: 14mm; padding: 2mm 1mm; text-align: center; vertical-align: middle; }
+        .grille .critere { vertical-align: middle; }
+        .grille .coche { text-align: center; vertical-align: middle; font-family: "DejaVu Sans"; font-size: 14pt; }
+        .commentaire { margin-top: 5mm; padding: 3mm; border: 1.5px solid #000; page-break-inside: avoid; }
+        .commentaire strong { font-size: 13pt; }
+        .commentaire p { margin: 2mm 0 0; font-size: 11pt; line-height: 1.4; word-wrap: break-word; }
+    </style>
+</head>
+<body>
+<table class="entete">
+    <tr>
+        <td style="width: 60mm"><img class="logo" src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('images/logo-ecole.png'))) }}" alt="La petite école de Leicester"></td>
+        <td class="titre">Observations of the {{ $bulletin->trimestre->libTrimestre }}</td>
+    </tr>
+</table>
+
+<table class="grille">
+    <tr>
+        <td class="infos" colspan="5">
+            <strong>Student name :</strong> {{ $bulletin->eleve->prenomEleve }} {{ $bulletin->eleve->nomEleve }}<br>
+            <strong>Teacher :</strong> {{ $enseignant->name }}<br>
+            <strong>Class :</strong> {{ $bulletin->eleve->classe->nameClasse }}
+        </td>
+    </tr>
+    <tr>
+        <th style="width: 20%">Skills</th>
+        <th style="width: 47%">Criteria</th>
+        <th class="niveau">Working towards</th>
+        <th class="niveau">In progress</th>
+        <th class="niveau">Acquired</th>
+    </tr>
+    @foreach ($bulletin->skills as $skill)
+        <tr>
+            <td class="competence">{{ $skill->libSkill }}</td>
+            <td class="critere">{{ $skill->criteria }}</td>
+            @foreach (['working', 'progress', 'acquired'] as $niveau)
+                <td class="coche">{{ $skill->pivot->status === $niveau ? '✔' : '' }}</td>
+            @endforeach
+        </tr>
+    @endforeach
+</table>
+
+<div class="commentaire">
+    <strong>Comments</strong>
+    <p>{!! nl2br(e($bulletin->commentaire)) !!}</p>
+</div>
+</body>
+</html>

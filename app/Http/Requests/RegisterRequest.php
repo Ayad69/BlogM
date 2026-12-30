@@ -28,8 +28,6 @@ class RegisterRequest extends FormRequest
             'email' => 'required|string|email|max:100|unique:users',
             'password' => 'required|string|confirmed|min:6',
             'password_confirmation' => 'required|string|same:password',
-            'tel' => 'required|string|between:10,20',
-            'dateNaissance' => 'required|date',
         ];
     }
 }

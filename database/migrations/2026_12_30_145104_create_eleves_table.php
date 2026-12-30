@@ -11,9 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('themes', function (Blueprint $table) {
+        Schema::create('eleves', function (Blueprint $table) {
             $table->id();
-            $table->string('libTheme');
+            $table->string('nomEleve');
+            $table->string('prenomEleve');
+
+            $table->unsignedBigInteger('classe_id')->constrained();
+            $table->foreign('classe_id')->references('id')->on('classes');
             $table->timestamps();
         });
     }
@@ -23,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('themes');
+        Schema::dropIfExists('eleves');
     }
 };
