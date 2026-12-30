@@ -15,10 +15,21 @@ class AuthController extends Controller
     {
         $credentials = $request->validated();
         if (Auth::attempt($credentials)) {
-          return redirect()->route('home');
+            // La route /api/login n'a pas de session.
+            if ($request->hasSession()) {
+                $request->session()->regenerate();
+            }
+
+            return redirect()->route('home');
         }
 
-        return response()->json('eurreur');
+        if ($request->is('api/*') || $request->expectsJson()) {
+            return response()->json('eurreur');
+        }
+
+        return redirect()->route('login')
+            ->withInput($request->only('email'))
+            ->withErrors(['password' => 'Adresse e-mail ou mot de passe incorrect.']);
     }
 
     public function doRegister(RegisterRequest $request)
