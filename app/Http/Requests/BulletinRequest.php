@@ -22,6 +22,16 @@ class BulletinRequest extends FormRequest
     }
 
     /**
+     * Compter un retour à la ligne comme un seul caractère, comme le fait le navigateur.
+     */
+    protected function prepareForValidation(): void
+    {
+        if (is_string($this->commentaire)) {
+            $this->merge(['commentaire' => str_replace("\r\n", "\n", $this->commentaire)]);
+        }
+    }
+
+    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, ValidationRule|array<mixed>|string>
@@ -38,7 +48,7 @@ class BulletinRequest extends FormRequest
                 'exists:trimestres,id',
                 Rule::unique('bulletins')->where('eleve_id', $bulletin?->eleve_id ?? $this->route('eleve'))->ignore($bulletin),
             ],
-            'commentaire' => 'required|string|max:255',
+            'commentaire' => 'required|string|max:2000',
             'statuts' => 'required|array',
         ];
 

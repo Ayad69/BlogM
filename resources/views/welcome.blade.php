@@ -221,8 +221,8 @@ php artisan db:seed --class=TrimestreSeeder</pre>
                         @endforeach
 
                         <div class="commentaire">
-                            <label for="commentaire">Commentaire</label>
-                            <textarea id="commentaire" name="commentaire" rows="3" maxlength="255" required>{{ old('commentaire', $bulletinModifie?->commentaire) }}</textarea>
+                            <label for="commentaire">Commentaire (2 000 caractères maximum)</label>
+                            <textarea id="commentaire" name="commentaire" rows="6" maxlength="2000" required>{{ old('commentaire', $bulletinModifie?->commentaire) }}</textarea>
                         </div>
 
                         <div class="actions">

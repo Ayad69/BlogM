@@ -27,6 +27,8 @@
         .commentaire { margin-top: 5mm; padding: 3mm; border: 1.5px solid #000; page-break-inside: avoid; }
         .commentaire strong { font-size: 13pt; }
         .commentaire p { margin: 2mm 0 0; font-size: 11pt; line-height: 1.4; word-wrap: break-word; }
+        /* Un long commentaire est écrit plus petit pour tenir sur la même page. */
+        .commentaire .long { font-size: 9pt; line-height: 1.3; }
     </style>
 </head>
 <body>
@@ -67,7 +69,7 @@
 
 <div class="commentaire">
     <strong>Comments</strong>
-    <p>{!! nl2br(e($bulletin->commentaire)) !!}</p>
+    <p class="{{ mb_strlen($bulletin->commentaire) > 700 ? 'long' : '' }}">{!! nl2br(e($bulletin->commentaire)) !!}</p>
 </div>
 </body>
 </html>
