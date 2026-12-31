@@ -22,6 +22,8 @@
         .grille th { text-align: left; vertical-align: top; font-size: 13pt; }
         .grille th.niveau { width: 11%; padding: 2mm 0.5mm; text-align: center; font-size: 10.5pt; }
         .grille .competence { height: 14mm; padding: 2mm 1mm; text-align: center; vertical-align: middle; }
+        /* Lignes moins hautes quand il y a plus de 6 compétences, pour tenir sur une page. */
+        .grille.serree .competence { height: 9mm; }
         .grille .critere { vertical-align: middle; }
         .grille .coche { text-align: center; vertical-align: middle; font-family: "DejaVu Sans"; font-size: 14pt; }
         .commentaire { margin-top: 5mm; padding: 3mm; border: 1.5px solid #000; page-break-inside: avoid; }
@@ -39,7 +41,7 @@
     </tr>
 </table>
 
-<table class="grille">
+<table class="grille {{ $bulletin->skills->where('pivot.status', '!==', 'not_assessed')->count() > 6 ? 'serree' : '' }}">
     <tr>
         <td class="infos" colspan="{{ 2 + count($niveaux) }}">
             <strong>Student name :</strong> {{ $bulletin->eleve->prenomEleve }}<br>

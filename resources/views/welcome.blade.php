@@ -175,6 +175,8 @@
                 $competences = \App\Models\Skill::all();
                 $listeTrimestres = \App\Models\Trimestre::all();
                 $statutsActuels = $bulletinModifie?->skills->pluck('pivot.status', 'id') ?? collect();
+                // Une compétence ajoutée après la création du bulletin est « Not assessed » par défaut.
+                $statutParDefaut = $bulletinModifie ? 'not_assessed' : null;
                 $niveaux = \App\Models\Skill::NIVEAUX;
             @endphp
             <dialog class="popup" id="popupBulletin" aria-labelledby="titreBulletin">
@@ -212,7 +214,7 @@ php artisan db:seed --class=TrimestreSeeder</pre>
                                 <div class="niveaux">
                                     @foreach ($niveaux as $valeur => $libelle)
                                         <label>
-                                            <input type="radio" name="statuts[{{ $competence->id }}]" value="{{ $valeur }}" @checked(old("statuts.{$competence->id}", $statutsActuels->get($competence->id)) === $valeur) required>
+                                            <input type="radio" name="statuts[{{ $competence->id }}]" value="{{ $valeur }}" @checked(old("statuts.{$competence->id}", $statutsActuels->get($competence->id, $statutParDefaut)) === $valeur) required>
                                             {{ $libelle }}
                                         </label>
                                     @endforeach

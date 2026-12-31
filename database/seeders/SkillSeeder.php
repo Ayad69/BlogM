@@ -19,6 +19,8 @@ class SkillSeeder extends Seeder
             'Grammar & Structures' => 'Being able to build simple sentences using correct basic structures.',
             'Memorization & Songs' => 'Being able to memorize and reproduce songs or rhymes.',
             'Engagement & Participation' => 'Being able to volunteer, participate, and work well in a team.',
+            'Reading and pronunciation' => 'Able to read short French texts with accurate pronunciation.',
+            'Numbers 0-100' => 'Able to recognize, say, and count numbers from 0 to 100 in French.',
         ];
 
         foreach ($skills as $libSkill => $criteria) {
