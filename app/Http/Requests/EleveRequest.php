@@ -25,7 +25,6 @@ class EleveRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nomEleve' => 'required|string|max:255',
             'prenomEleve' => 'required|string|max:255',
         ];
     }
@@ -36,7 +35,6 @@ class EleveRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'nomEleve.required' => "Le nom de l'élève est obligatoire.",
             'prenomEleve.required' => "Le prénom de l'élève est obligatoire.",
             'max' => 'Un champ ne peut pas dépasser :max caractères.',
         ];

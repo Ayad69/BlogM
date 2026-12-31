@@ -35,24 +35,24 @@
 
 <table class="grille">
     <tr>
-        <td class="infos" colspan="5">
-            <strong>Student name :</strong> {{ $bulletin->eleve->prenomEleve }} {{ $bulletin->eleve->nomEleve }}<br>
+        <td class="infos" colspan="{{ 2 + count(\App\Models\Skill::NIVEAUX) }}">
+            <strong>Student name :</strong> {{ $bulletin->eleve->prenomEleve }}<br>
             <strong>Teacher :</strong> {{ $enseignant->name }}<br>
             <strong>Class :</strong> {{ $bulletin->eleve->classe->nameClasse }}
         </td>
     </tr>
     <tr>
         <th style="width: 20%">Skills</th>
-        <th style="width: 47%">Criteria</th>
-        <th class="niveau">Working towards</th>
-        <th class="niveau">In progress</th>
-        <th class="niveau">Acquired</th>
+        <th style="width: 36%">Criteria</th>
+        @foreach (\App\Models\Skill::NIVEAUX as $libelle)
+            <th class="niveau">{{ $libelle }}</th>
+        @endforeach
     </tr>
     @foreach ($bulletin->skills as $skill)
         <tr>
             <td class="competence">{{ $skill->libSkill }}</td>
             <td class="critere">{{ $skill->criteria }}</td>
-            @foreach (['working', 'progress', 'acquired'] as $niveau)
+            @foreach (array_keys(\App\Models\Skill::NIVEAUX) as $niveau)
                 <td class="coche">{{ $skill->pivot->status === $niveau ? '✔' : '' }}</td>
             @endforeach
         </tr>

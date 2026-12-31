@@ -50,7 +50,7 @@ class BulletinController extends Controller
         ));
 
         return redirect()->route('home', ['classe' => $eleve->classe_id])
-            ->with('success', "Bulletin de {$eleve->prenomEleve} {$eleve->nomEleve} créé pour « {$trimestre->libTrimestre} ».");
+            ->with('success', "Bulletin de {$eleve->prenomEleve} créé pour « {$trimestre->libTrimestre} ».");
     }
 
     /**
@@ -72,7 +72,7 @@ class BulletinController extends Controller
 
         $bulletin = $this->trouverBulletin($enseignant, $bulletin);
 
-        $nom = Str::slug("bulletin {$bulletin->eleve->prenomEleve} {$bulletin->eleve->nomEleve} {$bulletin->trimestre->libTrimestre}");
+        $nom = Str::slug("bulletin {$bulletin->eleve->prenomEleve} {$bulletin->trimestre->libTrimestre}");
 
         return Pdf::loadView('bulletins.pdf', compact('bulletin', 'enseignant'))->stream("$nom.pdf");
     }
@@ -111,7 +111,7 @@ class BulletinController extends Controller
         $eleve = $bulletin->eleve;
 
         return redirect()->route('home', ['classe' => $eleve->classe_id])
-            ->with('success', "Bulletin de {$eleve->prenomEleve} {$eleve->nomEleve} modifié pour « {$trimestre->libTrimestre} ».");
+            ->with('success', "Bulletin de {$eleve->prenomEleve} modifié pour « {$trimestre->libTrimestre} ».");
     }
 
     /**

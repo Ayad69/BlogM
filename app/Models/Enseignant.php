@@ -30,7 +30,6 @@ class Enseignant extends User
     {
         foreach ($array as $data) {
             $eleve = new Eleve;
-            $eleve->nomEleve = $data['nomEleve'];
             $eleve->prenomEleve = $data['prenomEleve'];
             $eleve->classe_id = $classe->id;
             $eleve->save();

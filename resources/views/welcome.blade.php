@@ -105,7 +105,7 @@
                         @foreach ($classeOuverte->eleves as $eleve)
                             <li>
                                 <div>
-                                    {{ $eleve->nomEleve }} {{ $eleve->prenomEleve }}
+                                    {{ $eleve->prenomEleve }}
                                     @if ($eleve->bulletins->isEmpty())
                                         <div class="archive vide">Archive : aucun bulletin</div>
                                     @else
@@ -114,14 +114,14 @@
                                             @foreach ($eleve->bulletins->sortBy('trimestre_id')->groupBy('trimestre_id') as $bulletins)
                                                 <h3>{{ $bulletins->first()->trimestre->libTrimestre }}</h3>
                                                 @foreach ($bulletins as $bulletin)
-                                                    <a href="{{ route('bulletins.pdf', $bulletin->id) }}" target="_blank" aria-label="Bulletin PDF de {{ $eleve->prenomEleve }} {{ $eleve->nomEleve }}, {{ $bulletin->trimestre->libTrimestre }}">Bulletin du {{ $bulletin->created_at->format('d/m/Y') }} (PDF)</a>
-                                                    · <a href="{{ route('home', ['classe' => $classeOuverte->id, 'bulletin' => $eleve->id, 'modifier' => $bulletin->id]) }}" role="button" aria-label="Modifier le bulletin de {{ $eleve->prenomEleve }} {{ $eleve->nomEleve }}, {{ $bulletin->trimestre->libTrimestre }}">Modifier</a><br>
+                                                    <a href="{{ route('bulletins.pdf', $bulletin->id) }}" target="_blank" aria-label="Bulletin PDF de {{ $eleve->prenomEleve }}, {{ $bulletin->trimestre->libTrimestre }}">Bulletin du {{ $bulletin->created_at->format('d/m/Y') }} (PDF)</a>
+                                                    · <a href="{{ route('home', ['classe' => $classeOuverte->id, 'bulletin' => $eleve->id, 'modifier' => $bulletin->id]) }}" role="button" aria-label="Modifier le bulletin de {{ $eleve->prenomEleve }}, {{ $bulletin->trimestre->libTrimestre }}">Modifier</a><br>
                                                 @endforeach
                                             @endforeach
                                         </details>
                                     @endif
                                 </div>
-                                <a class="secondaire" role="button" href="{{ route('home', ['classe' => $classeOuverte->id, 'bulletin' => $eleve->id]) }}" aria-label="Créer un bulletin pour {{ $eleve->prenomEleve }} {{ $eleve->nomEleve }}">Créer un bulletin</a>
+                                <a class="secondaire" role="button" href="{{ route('home', ['classe' => $classeOuverte->id, 'bulletin' => $eleve->id]) }}" aria-label="Créer un bulletin pour {{ $eleve->prenomEleve }}">Créer un bulletin</a>
                             </li>
                         @endforeach
                     </ul>
@@ -130,10 +130,6 @@
                 <form action="{{ route('eleves.store', $classeOuverte->id) }}" method="post">
                     @csrf
                     <div class="ligne">
-                        <div>
-                            <label for="nomEleve">Nom</label>
-                            <input type="text" id="nomEleve" name="nomEleve" value="{{ old('nomEleve') }}" maxlength="255" required>
-                        </div>
                         <div>
                             <label for="prenomEleve">Prénom</label>
                             <input type="text" id="prenomEleve" name="prenomEleve" value="{{ old('prenomEleve') }}" maxlength="255" required>
@@ -152,10 +148,10 @@
                 $competences = \App\Models\Skill::all();
                 $listeTrimestres = \App\Models\Trimestre::all();
                 $statutsActuels = $bulletinModifie?->skills->pluck('pivot.status', 'id') ?? collect();
-                $niveaux = ['working' => 'Working towards', 'progress' => 'In progress', 'acquired' => 'Acquired'];
+                $niveaux = \App\Models\Skill::NIVEAUX;
             @endphp
             <dialog class="popup" id="popupBulletin" aria-labelledby="titreBulletin">
-                <h2 id="titreBulletin">{{ $bulletinModifie ? 'Modifier le bulletin' : 'Bulletin' }} de {{ $eleveBulletin->prenomEleve }} {{ $eleveBulletin->nomEleve }}</h2>
+                <h2 id="titreBulletin">{{ $bulletinModifie ? 'Modifier le bulletin' : 'Bulletin' }} de {{ $eleveBulletin->prenomEleve }}</h2>
 
                 @if ($competences->isEmpty() || $listeTrimestres->isEmpty())
                     <p>Il manque les compétences ou les trimestres dans la base. Lancez ces deux commandes, puis rechargez la page :</p>

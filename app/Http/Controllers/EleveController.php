@@ -39,7 +39,7 @@ class EleveController extends Controller
         $enseignant->ajouterEleve([$data], $classe);
 
         return redirect()->route('home', ['classe' => $classe->id])
-            ->with('success', "{$data['prenomEleve']} {$data['nomEleve']} ajouté à la classe « {$classe->nameClasse} ».");
+            ->with('success', "{$data['prenomEleve']} ajouté à la classe « {$classe->nameClasse} ».");
     }
 
     /**

@@ -44,7 +44,7 @@ class BulletinRequest extends FormRequest
 
         // Un statut pour chaque compétence.
         foreach (Skill::pluck('id') as $id) {
-            $rules["statuts.$id"] = 'required|in:working,progress,acquired';
+            $rules["statuts.$id"] = ['required', Rule::in(array_keys(Skill::NIVEAUX))];
         }
 
         return $rules;
