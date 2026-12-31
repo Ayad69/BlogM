@@ -23,6 +23,8 @@
         .panneau h2 { margin-top: 0; overflow-wrap: anywhere; }
         .eleves { margin: 0 0 20px; padding: 0; list-style: none; }
         .eleves li { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e4e8ed; overflow-wrap: anywhere; }
+        .eleves li > div { flex: 1; min-width: 0; }
+        .modifier { margin-left: 8px; color: #1d5fa8; font-size: 14px; }
         .archive { margin-top: 6px; font-size: 14px; }
         .archive summary { width: fit-content; color: #1d5fa8; cursor: pointer; }
         .archive h3 { margin: 10px 0 2px; font-size: 14px; }
@@ -61,6 +63,8 @@
             // La classe cliquée arrive dans l'adresse : /?classe=1
             $classeOuverte = $classes->firstWhere('id', (int) request()->query('classe'));
             $classeOuverte?->load('eleves.bulletins.trimestre');
+            // L'élève dont on modifie le prénom : /?classe=1&eleve=3
+            $eleveModifie = $classeOuverte?->eleves->firstWhere('id', (int) request()->query('eleve'));
             // L'élève dont on crée le bulletin : /?classe=1&bulletin=3
             $eleveBulletin = $classeOuverte?->eleves->firstWhere('id', (int) request()->query('bulletin'));
             // Le bulletin à modifier : /?classe=1&bulletin=3&modifier=5
@@ -105,7 +109,26 @@
                         @foreach ($classeOuverte->eleves as $eleve)
                             <li>
                                 <div>
-                                    {{ $eleve->prenomEleve }}
+                                    @if ($eleve->is($eleveModifie))
+                                        <form action="{{ route('eleves.update', $eleve->id) }}" method="post">
+                                            @csrf
+                                            @method('PUT')
+                                            <label for="nouveauPrenom">Prénom de l'élève</label>
+                                            <div class="ligne">
+                                                <div>
+                                                    <input type="text" id="nouveauPrenom" name="prenomEleve" value="{{ old('prenomEleve', $eleve->prenomEleve) }}" maxlength="255" required autofocus>
+                                                </div>
+                                                <button type="submit">Enregistrer</button>
+                                                <a class="secondaire" href="{{ route('home', ['classe' => $classeOuverte->id]) }}">Annuler</a>
+                                            </div>
+                                            @foreach ($errors->eleve->all() as $erreur)
+                                                <p class="erreur" role="alert">{{ $erreur }}</p>
+                                            @endforeach
+                                        </form>
+                                    @else
+                                        {{ $eleve->prenomEleve }}
+                                        <a class="modifier" href="{{ route('home', ['classe' => $classeOuverte->id, 'eleve' => $eleve->id]) }}" aria-label="Modifier le prénom de {{ $eleve->prenomEleve }}">Modifier</a>
+                                    @endif
                                     @if ($eleve->bulletins->isEmpty())
                                         <div class="archive vide">Archive : aucun bulletin</div>
                                     @else
@@ -121,7 +144,9 @@
                                         </details>
                                     @endif
                                 </div>
-                                <a class="secondaire" role="button" href="{{ route('home', ['classe' => $classeOuverte->id, 'bulletin' => $eleve->id]) }}" aria-label="Créer un bulletin pour {{ $eleve->prenomEleve }}">Créer un bulletin</a>
+                                @unless ($eleve->is($eleveModifie))
+                                    <a class="secondaire" role="button" href="{{ route('home', ['classe' => $classeOuverte->id, 'bulletin' => $eleve->id]) }}" aria-label="Créer un bulletin pour {{ $eleve->prenomEleve }}">Créer un bulletin</a>
+                                @endunless
                             </li>
                         @endforeach
                     </ul>
@@ -132,13 +157,15 @@
                     <div class="ligne">
                         <div>
                             <label for="prenomEleve">Prénom</label>
-                            <input type="text" id="prenomEleve" name="prenomEleve" value="{{ old('prenomEleve') }}" maxlength="255" required>
+                            <input type="text" id="prenomEleve" name="prenomEleve" value="{{ $eleveModifie ? '' : old('prenomEleve') }}" maxlength="255" required>
                         </div>
                         <button type="submit">Ajouter l'élève</button>
                     </div>
-                    @foreach ($errors->eleve->all() as $erreur)
-                        <p class="erreur" role="alert">{{ $erreur }}</p>
-                    @endforeach
+                    @unless ($eleveModifie)
+                        @foreach ($errors->eleve->all() as $erreur)
+                            <p class="erreur" role="alert">{{ $erreur }}</p>
+                        @endforeach
+                    @endunless
                 </form>
             </section>
         @endif

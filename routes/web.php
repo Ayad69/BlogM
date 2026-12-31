@@ -45,3 +45,5 @@ Route::post('/eleves/{eleve}/bulletins',[BulletinController::class,'store'])->na
 Route::get('/bulletins/{bulletin}/pdf',[BulletinController::class,'pdf'])->name('bulletins.pdf')->middleware('auth')->whereNumber('bulletin');
 
 Route::put('/bulletins/{bulletin}',[BulletinController::class,'update'])->name('bulletins.update')->middleware('auth')->whereNumber('bulletin');
+
+Route::put('/eleves/{eleve}',[EleveController::class,'update'])->name('eleves.update')->middleware('auth')->whereNumber('eleve');

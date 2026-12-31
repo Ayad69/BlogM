@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Eleve;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -41,10 +42,16 @@ class EleveRequest extends FormRequest
     }
 
     /**
-     * En cas d'erreur, revenir sur la classe ouverte.
+     * En cas d'erreur, revenir sur la classe ouverte, ou sur l'élève en cours de modification.
      */
     protected function getRedirectUrl(): string
     {
+        if ($this->route('eleve')) {
+            $eleve = Eleve::find($this->route('eleve'));
+
+            return route('home', ['classe' => $eleve?->classe_id, 'eleve' => $eleve?->id]);
+        }
+
         return route('home', ['classe' => $this->route('classe')]);
     }
 }

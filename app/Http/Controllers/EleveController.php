@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\EleveRequest;
 use App\Models\Eleve;
 use App\Models\Enseignant;
-use Illuminate\Http\Request;
 
 class EleveController extends Controller
 {
@@ -61,9 +60,18 @@ class EleveController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Eleve $eleve)
+    public function update(EleveRequest $request, int $eleve)
     {
-        //
+        $enseignant = Enseignant::findOrFail($request->user()->id);
+
+        // Erreur 404 si l'élève n'est pas dans une classe de l'enseignant connecté.
+        $eleve = Eleve::whereIn('classe_id', $enseignant->classes()->pluck('classes.id'))->findOrFail($eleve);
+
+        $ancienPrenom = $eleve->prenomEleve;
+        $enseignant->modifierEleve($eleve, $request->validated('prenomEleve'));
+
+        return redirect()->route('home', ['classe' => $eleve->classe_id])
+            ->with('success', "Prénom modifié : « {$ancienPrenom} » devient « {$eleve->prenomEleve} ».");
     }
 
     /**

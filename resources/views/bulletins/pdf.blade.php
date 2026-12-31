@@ -1,3 +1,7 @@
+@php
+    // « Not assessed » n'apparaît pas dans le PDF : ni colonne, ni ligne pour la compétence concernée.
+    $niveaux = \Illuminate\Support\Arr::except(\App\Models\Skill::NIVEAUX, 'not_assessed');
+@endphp
 <!doctype html>
 <html lang="en">
 <head>
@@ -35,7 +39,7 @@
 
 <table class="grille">
     <tr>
-        <td class="infos" colspan="{{ 2 + count(\App\Models\Skill::NIVEAUX) }}">
+        <td class="infos" colspan="{{ 2 + count($niveaux) }}">
             <strong>Student name :</strong> {{ $bulletin->eleve->prenomEleve }}<br>
             <strong>Teacher :</strong> {{ $enseignant->name }}<br>
             <strong>Class :</strong> {{ $bulletin->eleve->classe->nameClasse }}
@@ -43,19 +47,21 @@
     </tr>
     <tr>
         <th style="width: 20%">Skills</th>
-        <th style="width: 36%">Criteria</th>
-        @foreach (\App\Models\Skill::NIVEAUX as $libelle)
+        <th style="width: 47%">Criteria</th>
+        @foreach ($niveaux as $libelle)
             <th class="niveau">{{ $libelle }}</th>
         @endforeach
     </tr>
     @foreach ($bulletin->skills as $skill)
-        <tr>
-            <td class="competence">{{ $skill->libSkill }}</td>
-            <td class="critere">{{ $skill->criteria }}</td>
-            @foreach (array_keys(\App\Models\Skill::NIVEAUX) as $niveau)
-                <td class="coche">{{ $skill->pivot->status === $niveau ? '✔' : '' }}</td>
-            @endforeach
-        </tr>
+        @if ($skill->pivot->status !== 'not_assessed')
+            <tr>
+                <td class="competence">{{ $skill->libSkill }}</td>
+                <td class="critere">{{ $skill->criteria }}</td>
+                @foreach (array_keys($niveaux) as $niveau)
+                    <td class="coche">{{ $skill->pivot->status === $niveau ? '✔' : '' }}</td>
+                @endforeach
+            </tr>
+        @endif
     @endforeach
 </table>
 

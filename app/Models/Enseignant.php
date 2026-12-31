@@ -39,6 +39,14 @@ class Enseignant extends User
 
     }
 
+    public function modifierEleve(Eleve $eleve, $prenomEleve)
+    {
+        $eleve->prenomEleve = $prenomEleve;
+        $eleve->save();
+
+        return $eleve;
+    }
+
     /**
      * @param  array<int, string>  $statuts  un statut par compétence : [id de la compétence => statut]
      */
